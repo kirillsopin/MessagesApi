@@ -1,0 +1,47 @@
+@MessagesApi_HostAddress = http://localhost:5150
+
+### 1. Отримати всі повідомлення
+GET {{MessagesApi_HostAddress}}/api/messages
+Accept: application/json
+
+### 2. Отримати одне повідомлення за ID (існуюче)
+GET {{MessagesApi_HostAddress}}/api/messages/1
+Accept: application/json
+
+### 3. Отримати повідомлення від конкретного відправника (параметр адреса)
+GET {{MessagesApi_HostAddress}}/api/messages/sender/ivan@example.com
+Accept: application/json
+
+### 4. ФІЛЬТРАЦІЯ: Отримати повідомлення для конкретного отримувача (поле "Кому")
+GET {{MessagesApi_HostAddress}}/api/messages?to=ivan@example.com
+Accept: application/json
+
+### 5. ФІЛЬТРАЦІЯ: Отримати тільки НЕдоставлені повідомлення (поле "Доставлено" = false)
+GET {{MessagesApi_HostAddress}}/api/messages?isDelivered=false
+Accept: application/json
+
+### 6. ФІЛЬТРАЦІЯ: Комбінований пошук (Від кого + Кому + Доставлено)
+GET {{MessagesApi_HostAddress}}/api/messages?from=ivan@example.com&to=olena@example.com&isDelivered=true
+Accept: application/json
+
+### 7. Створити нове повідомлення (перевірка нових полів recipientAddress та isDelivered)
+POST {{MessagesApi_HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "senderAddress": "admin@example.com",
+  "recipientAddress": "ivan@example.com",
+  "text": "Ваш акаунт успішно підтверджено!",
+  "isDelivered": false
+}
+
+### 8. Перевірити, що нове повідомлення (ID 4) з'явилося у списку недоставлених
+GET {{MessagesApi_HostAddress}}/api/messages?isDelivered=false
+Accept: application/json
+
+### 9. Видалити повідомлення по ID
+DELETE {{MessagesApi_HostAddress}}/api/messages/2
+
+### 10. Перевірити, що видалене повідомлення більше не існує (очікується 404 Not Found)
+GET {{MessagesApi_HostAddress}}/api/messages/2
+Accept: application/json
